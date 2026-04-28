@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contáctanos — SurveyDev</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">Survey<span>Dev</span></a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="survey.html">Crear encuesta</a></li>
+          <li><a href="contact-us.html" class="active">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="page-title">
+        <h1>Contáctanos</h1>
+        <p>¿Tienes dudas o sugerencias? Completa el formulario a continuación.</p>
+      </div>
+
+      <form id="contactForm">
+
+        <!-- Campo: Nombre (input text) - OBLIGATORIO -->
+        <div class="form-group">
+          <label for="nombre">Nombre completo <span class="required">*</span></label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Ej: Ana García"
+            required
+          />
+        </div>
+
+        <!-- Campo: Email (input email) - OBLIGATORIO -->
+        <div class="form-group">
+          <label for="email">Correo electrónico <span class="required">*</span></label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="correo@ejemplo.com"
+            required
+          />
+        </div>
+
+        <!-- Campo: Tipo de consulta (select) -->
+        <div class="form-group">
+          <label for="tipo">Tipo de consulta</label>
+          <select id="tipo" name="tipo">
+            <option value="">— Selecciona una opción —</option>
+            <option value="soporte">Soporte técnico</option>
+            <option value="sugerencia">Sugerencia</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <!-- Campo: Cómo nos conociste (radio buttons) -->
+        <div class="form-group">
+          <label>¿Cómo nos conociste?</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="origen" value="clase" />
+              En clase
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="origen" value="recomendacion" />
+              Por recomendación
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="origen" value="internet" />
+              Por internet
+            </label>
+          </div>
+        </div>
+
+        <!-- Campo: Áreas de interés (checkboxes) -->
+        <div class="form-group">
+          <label>Áreas de interés (selecciona todas las que apliquen)</label>
+          <div class="checkbox-group">
+            <label class="checkbox-option">
+              <input type="checkbox" name="interes" value="html" />
+              HTML y CSS
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="interes" value="js" />
+              JavaScript
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="interes" value="git" />
+              Git y GitHub
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="interes" value="db" />
+              Bases de datos
+            </label>
+          </div>
+        </div>
+
+        <!-- Campo: Mensaje (textarea) -->
+        <div class="form-group">
+          <label for="mensaje">Mensaje</label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            placeholder="Escribe aquí tu mensaje..."
+          ></textarea>
+        </div>
+
+        <!-- Botón enviar -->
+        <div class="form-group">
+          <button type="submit" class="btn">Enviar mensaje →</button>
+        </div>
+
+        <p class="success-msg" id="successContact">✓ Mensaje enviado. Nos pondremos en contacto contigo pronto.</p>
+
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>Estudiante: Juan Diego Arango &nbsp;|&nbsp; Curso: IAP-M2 &nbsp;|&nbsp; Año: 2026</p>
+      <p class="footer-tagline">Proyecto académico sin frameworks – 2026 Momento 2</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const msg = document.getElementById('successContact');
+      msg.style.display = 'block';
+      this.querySelector('button[type="submit"]').style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
